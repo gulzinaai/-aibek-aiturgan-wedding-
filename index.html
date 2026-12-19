@@ -10,207 +10,116 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  font-family:'Lora',serif;
-  background:#eee8dc;
-  color:#35463c;
-  overflow:hidden;
-}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:'Lora',serif;background:#eee8dc;color:#35463c}
 
 .slide{
-  position:absolute;
-  inset:0;
-  width:100%;
-  min-height:100dvh;
-  display:none;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:28px 22px 85px;
-  background:linear-gradient(145deg,#f8f3e9,#e9e0d0);
-  overflow-y:auto;
+position:fixed;inset:0;width:100%;height:100dvh;
+display:none;flex-direction:column;justify-content:center;
+align-items:center;text-align:center;
+padding:28px 22px 76px;
+background:linear-gradient(145deg,#f8f3e9,#e9e0d0);
+overflow-y:auto
 }
-
-.slide.active{display:flex;animation:appear 1s ease}
-
-@keyframes appear{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
+.slide.active{display:flex;animation:appear .8s ease}
+@keyframes appear{from{opacity:0}to{opacity:1}}
 
 .script{
-  font-family:'Great Vibes',cursive;
-  color:#a17d48;
-  font-size:clamp(42px,10vw,68px);
-  line-height:1.25;
+font-family:'Great Vibes',cursive;
+color:#a17d48;
+font-size:clamp(42px,10vw,68px);
+line-height:1.25
 }
-
-h2{
-  font-family:'Lora',serif;
-  font-weight:500;
-  font-size:24px;
-  margin:16px 0;
-}
-
-p{
-  font-size:15px;
-  line-height:1.8;
-  max-width:440px;
-}
+h2{font-family:'Lora',serif;font-weight:500;font-size:24px;margin:16px 0}
+p{font-size:15px;line-height:1.8;max-width:440px}
+.small{font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.gold{color:#a17d48}
 
 button,.map-link{
-  border:1px solid #b49767;
-  color:#fff;
-  background:#526b59;
-  padding:13px 27px;
-  border-radius:30px;
-  font-family:'Montserrat',sans-serif;
-  font-size:12px;
-  letter-spacing:1px;
-  margin-top:24px;
-  cursor:pointer;
-  text-decoration:none;
+display:inline-block;border:1px solid #b49767;
+color:#fff;background:#526b59;
+padding:13px 27px;border-radius:30px;
+font-family:'Montserrat',sans-serif;
+font-size:12px;letter-spacing:1px;
+margin-top:24px;cursor:pointer;text-decoration:none
 }
+.footer{font-family:'Great Vibes',cursive;color:#a17d48;font-size:30px;margin-top:20px}
 
-.gold{color:#a17d48}
-.small{font-size:12px;letter-spacing:2px;text-transform:uppercase}
-
-/* ENVELOPE */
-#slide0{
-  padding:0;
-  background:#e9e0d0;
-}
-
-.envelope-photo{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-}
-
-.envelope-photo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  transform:scale(1.12);
-}
-
-.envelope-overlay{
-  position:absolute;
-  inset:0;
-  background:linear-gradient(
-    to bottom,
-    rgba(30,35,28,.08),
-    rgba(30,35,28,.12) 50%,
-    rgba(30,35,28,.48)
-  );
-}
-
-.envelope-content{
-  position:relative;
-  z-index:2;
-  margin-top:auto;
-  margin-bottom:12vh;
-  padding:24px 20px;
-  color:white;
-  text-shadow:0 2px 12px rgba(0,0,0,.35);
-}
-
-.envelope-content .script{color:#fff}
-
-.open-btn{
-  background:#526b59;
-  border:1px solid #e4d1a9;
-  padding:15px 32px;
-  font-size:13px;
-}
-
-/* PHOTO */
-.photo{
-  width:min(88%,390px);
-  max-height:48vh;
-  object-fit:contain;
-  border:7px solid #fffaf2;
-  box-shadow:0 8px 30px #8a775533;
-  border-radius:3px;
-  margin:18px auto;
-}
-
-.gallery{
-  display:flex;
-  gap:12px;
-  width:100%;
-  max-width:440px;
-  justify-content:center;
-  margin:20px auto;
-}
-
-.gallery img{
-  width:48%;
-  height:210px;
-  object-fit:contain;
-  background:#fffaf2;
-  padding:5px;
-  box-shadow:0 5px 20px #8a775522;
-}
-
-.date{
-  font-size:36px;
-  color:#a17d48;
-  margin:18px 0;
-  letter-spacing:3px;
-}
-
-.info{
-  border-top:1px solid #c8b58e;
-  border-bottom:1px solid #c8b58e;
-  padding:20px 10px;
-  margin:20px 0;
-  width:100%;
-  max-width:400px;
-}
-
-input,select{
-  width:100%;
-  max-width:360px;
-  padding:14px;
-  margin:8px;
-  border:1px solid #c8b58e;
-  background:#fffaf2;
-  border-radius:8px;
-  font-family:inherit;
-  font-size:14px;
-  color:#35463c;
-}
-
+/* МУЗЫКА */
 .music{
-  position:fixed;
-  z-index:20;
-  top:16px;
-  right:16px;
-  border-radius:50%;
-  width:43px;
-  height:43px;
-  padding:0;
-  margin:0;
-  background:#526b59;
-  border:1px solid #d4bd8e;
-  font-size:17px;
+position:fixed;z-index:50;top:16px;right:16px;
+width:43px;height:43px;border-radius:50%;
+padding:0;margin:0;background:#526b59;
+border:1px solid #d4bd8e;font-size:17px
 }
 
-.next{
-  margin-top:24px;
+/* КОНВЕРТ */
+#slide0{padding:0;background:#e9e0d0;overflow:hidden}
+.envelope-photo{position:absolute;inset:0;width:100%;height:100%}
+.envelope-photo img{
+width:100%;height:100%;object-fit:cover;object-position:center
+}
+.envelope-overlay{
+position:absolute;inset:0;
+background:linear-gradient(to bottom,rgba(25,30,25,.04),rgba(25,30,25,.12) 45%,rgba(25,30,25,.55))
+}
+.envelope-content{
+position:relative;z-index:2;margin-top:auto;margin-bottom:11vh;
+padding:24px 18px;color:#fff;
+text-shadow:0 2px 12px rgba(0,0,0,.4)
+}
+.envelope-content .script{color:#fff}
+.open-btn{padding:15px 32px;border:1px solid #e4d1a9}
+
+/* ЖУБАЙЛАРДЫН СҮРӨТҮ — ТОЛУК ЭКРАН */
+#slide2{
+padding:0;overflow:hidden;justify-content:flex-start;background:#283329
+}
+#slide2 .photo{
+position:absolute;inset:0;width:100%;height:100%;
+max-height:none;object-fit:cover;object-position:center;
+margin:0;padding:0;border:0;border-radius:0;
+box-shadow:none;z-index:0
+}
+#slide2::after{
+content:"";position:absolute;inset:0;z-index:1;
+background:linear-gradient(to bottom,rgba(0,0,0,.38),transparent 35%,transparent 65%,rgba(0,0,0,.45));
+pointer-events:none
+}
+#slide2 .small,#slide2 .script,#slide2 p{
+position:relative;z-index:2;color:#fff;
+text-shadow:0 2px 12px rgba(0,0,0,.75)
+}
+#slide2 .small{margin-top:9vh}
+#slide2 .script{color:#f5dfb2;margin-top:8px}
+#slide2 p{margin-top:auto;margin-bottom:10vh;padding:10px 14px}
+
+/* ГАЛЕРЕЯ — РАМКАСЫЗ */
+#slide3{justify-content:center;gap:14px}
+#slide3 .gallery{
+display:flex;align-items:center;justify-content:center;
+gap:14px;width:100%;max-width:500px;margin:22px auto
+}
+#slide3 .gallery img{
+display:block;width:calc(50% - 7px);
+height:42vh;max-height:420px;
+object-fit:cover;object-position:center;
+background:transparent;padding:0;border:0;
+border-radius:0;box-shadow:none
 }
 
-.footer{
-  font-family:'Great Vibes',cursive;
-  color:#a17d48;
-  font-size:30px;
-  margin-top:20px;
+/* ДАТА ЖАНА ЖАЙ */
+.date{font-size:36px;color:#a17d48;margin:18px 0;letter-spacing:3px}
+.info{
+border-top:1px solid #c8b58e;border-bottom:1px solid #c8b58e;
+padding:20px 10px;margin:20px 0;width:100%;max-width:400px
+}
+
+/* RSVP */
+input,select{
+width:100%;max-width:360px;padding:14px;margin:8px;
+border:1px solid #c8b58e;background:#fffaf2;
+border-radius:8px;font-family:inherit;font-size:14px;color:#35463c
 }
 </style>
 </head>
@@ -218,171 +127,146 @@ input,select{
 <body>
 
 <audio id="weddingMusic" loop preload="auto">
-  <source src="kyzsajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
+<source src="kyzsajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
 </audio>
 
 <button class="music" id="musicBtn" onclick="toggleMusic()" style="display:none">♫</button>
 
 <!-- 1. КОНВЕРТ -->
 <section class="slide active" id="slide0">
-  <div class="envelope-photo">
-    <img src="IMG_9930.jpeg" alt="Чакыруу конверти">
-  </div>
-  <div class="envelope-overlay"></div>
-  <div class="envelope-content">
-    <div class="small">Сизди үйлөнүү тоюбузга чакырабыз</div>
-    <div class="script">Айбек & Айтурган</div>
-    <button class="open-btn" onclick="startInvitation()">ЧАКЫРУУНУ АЧУУ ♡</button>
-  </div>
+<div class="envelope-photo">
+<img src="IMG_9930.jpeg" alt="Чакыруу конверти">
+</div>
+<div class="envelope-overlay"></div>
+<div class="envelope-content">
+<div class="small">Сизди үйлөнүү тоюбузга чакырабыз</div>
+<div class="script">Айбек &amp; Айтурган</div>
+<button class="open-btn" onclick="startInvitation()">ЧАКЫРУУНУ АЧУУ ♡</button>
+</div>
 </section>
 
 <!-- 2. ЧАКЫРУУ -->
 <section class="slide" id="slide1">
-  <div class="small gold">УРМАТТУУ КОНОГУБУЗ!</div>
-  <div class="script">Айбек & Айтурган</div>
-  <h2>Үйлөнүү тоюбузга чакырабыз!</h2>
-  <p>
-    Жашообуздагы эң маанилүү күндөрдүн биринде
-    сизди жаныбыздан көрүп, кубанычыбызды
-    тең бөлүшүшүңүздү каалайбыз.
-  </p>
-  <div class="footer">Сизди күтөбүз...</div>
+<div class="small gold">УРМАТТУУ КОНОГУБУЗ!</div>
+<div class="script">Айбек &amp; Айтурган</div>
+<h2>Үйлөнүү тоюбузга чакырабыз!</h2>
+<p>Жашообуздагы эң маанилүү күндөрдүн биринде сизди жаныбыздан көрүп, кубанычыбызды тең бөлүшүшүңүздү каалайбыз.</p>
+<div class="footer">Сизди күтөбүз...</div>
 </section>
 
 <!-- 3. ЖУБАЙЛАР -->
 <section class="slide" id="slide2">
-  <div class="small gold">БИЗДИН БАЯН</div>
-  <div class="script">Эки жүрөк — бир тагдыр</div>
-  <img class="photo" src="IMG_9937.jpeg" alt="Айбек жана Айтурган">
-  <p>Бактылуу күндөрүбүздүн күбөсү болуңуз!</p>
+<img class="photo" src="IMG_9937.jpeg" alt="Айбек жана Айтурган">
+<div class="small">БИЗДИН БАЯН</div>
+<div class="script">Эки жүрөк — бир тагдыр</div>
+<p>Бактылуу күндөрүбүздүн күбөсү болуңуз!</p>
 </section>
 
 <!-- 4. СҮРӨТТӨР -->
 <section class="slide" id="slide3">
-  <div class="script">Сүйүү менен...</div>
-  <p>Ар бир көз ирмем — өзүнчө бир эстелик.</p>
-  <div class="gallery">
-    <img src="IMG_9938.jpeg" alt="Гүлдесте">
-    <img src="envelope-reference.jpeg" alt="Шакектер">
-  </div>
+<div class="script">Сүйүү менен...</div>
+<p>Ар бир көз ирмем — өзүнчө бир эстелик.</p>
+<div class="gallery">
+<img src="IMG_9938.jpeg" alt="Гүлдесте">
+<img src="envelope-reference.jpeg" alt="Шакектер">
+</div>
 </section>
 
-<!-- 5. ДАТА ЖАНА ЖАЙ -->
+<!-- 5. ТОЙ КҮНҮ -->
 <section class="slide" id="slide4">
-  <div class="small gold">ТОЙ КҮНҮ</div>
-  <div class="script">Календарыңызга белгилеңиз</div>
-  <div class="date">25.12.2026</div>
-  <h2>Жума күнү | Саат 18:00</h2>
-  <div class="info">
-    <h2>Кафе «Жетиген»</h2>
-    <p>Шекафтар айылы</p>
-  </div>
-  <a class="map-link" target="_blank"
-     href="https://www.google.com/maps/search/?api=1&query=Кафе+Жетиген+Шекафтар">
-     КАРТАДАН КӨРҮҮ
-  </a>
+<div class="small gold">ТОЙ КҮНҮ</div>
+<div class="script">Календарыңызга белгилеңиз</div>
+<div class="date">25.12.2026</div>
+<h2>Жума күнү | Саат 18:00</h2>
+<div class="info">
+<h2>Кафе «Жетиген»</h2>
+<p>Шекафтар айылы</p>
+</div>
+<a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Кафе+Жетиген+Шекафтар">КАРТАДАН КӨРҮҮ</a>
 </section>
 
 <!-- 6. КААЛОО -->
 <section class="slide" id="slide5">
-  <div class="script">Сиздерди күтөбүз!</div>
-  <p>
-    Бул өзгөчө күнү биз менен бирге болуп,
-    ак тилегиңиздерди айтып, кубанычыбызга
-    ортоктош болсоңуздар, биз үчүн чоң бакыт.
-  </p>
-  <div class="footer">Ынтымак жана сүйүү менен...</div>
+<div class="script">Сиздерди күтөбүз!</div>
+<p>Бул өзгөчө күнү биз менен бирге болуп, ак тилегиңиздерди айтып, кубанычыбызга ортоктош болсоңуздар, биз үчүн чоң бакыт.</p>
+<div class="footer">Ынтымак жана сүйүү менен...</div>
 </section>
 
 <!-- 7. RSVP -->
 <section class="slide" id="slide6">
-  <div class="small gold">ЖООБУҢУЗДУ БИЛДИРИҢИЗ</div>
-  <div class="script">Келесизби?</div>
-  <p>Келериңизди алдын ала билдирип коюңуз.</p>
-
-  <input id="guestName" type="text" placeholder="Атыңызды жазыңыз">
-
-  <select id="attendance">
-    <option value="Ооба, сөзсүз келем">Ооба, сөзсүз келем</option>
-    <option value="Тилекке каршы, келе албайм">Тилекке каршы, келе албайм</option>
-  </select>
-
-  <button onclick="sendRSVP()">ЖООП ЖӨНӨТҮҮ</button>
-  <div class="footer">Айбек & Айтурган ♡</div>
+<div class="small gold">ЖООБУҢУЗДУ БИЛДИРИҢИЗ</div>
+<div class="script">Келесизби?</div>
+<p>Келериңизди алдын ала билдирип коюңуз.</p>
+<input id="guestName" type="text" placeholder="Атыңызды жазыңыз">
+<select id="attendance">
+<option value="Ооба, сөзсүз келем">Ооба, сөзсүз келем</option>
+<option value="Тилекке каршы, келе албайм">Тилекке каршы, келе албайм</option>
+</select>
+<button onclick="sendRSVP()">ЖООП ЖӨНӨТҮҮ</button>
+<div class="footer">Айбек &amp; Айтурган ♡</div>
 </section>
 
 <script>
-let currentSlide = 0;
-let timer = null;
-let musicStarted = false;
+let currentSlide=0;
+let timer=null;
+let musicStarted=false;
 
-const totalSlides = 7;
-const music = document.getElementById('weddingMusic');
-const musicBtn = document.getElementById('musicBtn');
+const music=document.getElementById('weddingMusic');
+const musicBtn=document.getElementById('musicBtn');
 
 function showSlide(index){
-  document.querySelectorAll('.slide').forEach(s=>{
-    s.classList.remove('active');
-  });
-
-  document.getElementById('slide'+index).classList.add('active');
-  currentSlide = index;
+document.querySelectorAll('.slide').forEach(slide=>slide.classList.remove('active'));
+document.getElementById('slide'+index).classList.add('active');
+currentSlide=index;
 }
 
 function startInvitation(){
-  showSlide(1);
+showSlide(1);
+musicBtn.style.display='block';
 
-  musicBtn.style.display = 'block';
+if(!musicStarted){
+music.play().then(()=>{
+musicStarted=true;
+musicBtn.textContent='♫';
+}).catch(()=>{
+musicBtn.textContent='▶';
+});
+}
 
-  if(!musicStarted){
-    music.play().then(()=>{
-      musicStarted = true;
-      musicBtn.textContent = '♫';
-    }).catch(()=>{
-      musicBtn.textContent = '▶';
-    });
-  }
-
-  clearInterval(timer);
-
-  timer = setInterval(()=>{
-    if(currentSlide >= 5){
-      clearInterval(timer);
-      return;
-    }
-    showSlide(currentSlide + 1);
-  },7000);
+clearInterval(timer);
+timer=setInterval(()=>{
+if(currentSlide>=5){
+clearInterval(timer);
+return;
+}
+showSlide(currentSlide+1);
+},7000);
 }
 
 function toggleMusic(){
-  if(music.paused){
-    music.play().then(()=>{
-      musicBtn.textContent = '♫';
-      musicStarted = true;
-    }).catch(()=>{});
-  }else{
-    music.pause();
-    musicBtn.textContent = '▶';
-  }
+if(music.paused){
+music.play().then(()=>{
+musicBtn.textContent='♫';
+musicStarted=true;
+}).catch(()=>{});
+}else{
+music.pause();
+musicBtn.textContent='▶';
+}
 }
 
 function sendRSVP(){
-  const name = document.getElementById('guestName').value.trim();
-  const answer = document.getElementById('attendance').value;
+const name=document.getElementById('guestName').value.trim();
+const answer=document.getElementById('attendance').value;
 
-  if(!name){
-    alert('Атыңызды жазыңыз.');
-    return;
-  }
+if(!name){
+alert('Атыңызды жазыңыз.');
+return;
+}
 
-  const message =
-    'Саламатсыздарбы! Үйлөнүү тоюна чакыруу боюнча жооп: '+
-    name+'. '+answer+'.';
+const message='Саламатсыздарбы! Үйлөнүү тоюна чакыруу боюнча жооп: '+name+'. '+answer+'.';
 
-  window.open(
-    'https://wa.me/996707008055?text='+encodeURIComponent(message),
-    '_blank'
-  );
+window.open('https://wa.me/996707008055?text='+encodeURIComponent(message),'_blank');
 }
 </script>
 
