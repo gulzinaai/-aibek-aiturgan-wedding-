@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#073b2e">
-<title>Айбек & Айтургандын үйлөнүү тою</title>
+<title>Айбек & Айтурган — Үйлөнүү тою</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,6 @@
 
 html,body {
   margin:0;
-  width:100%;
   min-height:100%;
   font-family:'Montserrat',sans-serif;
   background:var(--deep);
@@ -47,10 +46,52 @@ button,input { font:inherit; }
   width:100%;
   max-width:520px;
   height:100vh;
-  min-height:620px;
+  height:100dvh;
+  min-height:600px;
   overflow:hidden;
   background:var(--cream);
 }
+
+/* MUSIC CONTROL */
+
+.music-control {
+  position:absolute;
+  z-index:20;
+  top:20px;
+  right:22px;
+  width:44px;
+  height:44px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  background:var(--emerald);
+  color:#fff5df;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 4px 15px #0002;
+}
+
+.music-control svg {
+  width:21px;
+  height:21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.music-control.playing {
+  animation:musicPulse 1.8s infinite;
+}
+
+@keyframes musicPulse {
+  0%,100% { box-shadow:0 0 0 0 #c6a15d55; }
+  50% { box-shadow:0 0 0 8px #c6a15d00; }
+}
+
+/* SLIDES */
 
 .slide {
   position:absolute;
@@ -60,7 +101,7 @@ button,input { font:inherit; }
   justify-content:center;
   align-items:center;
   gap:17px;
-  padding:34px 25px;
+  padding:55px 22px 30px;
   text-align:center;
   overflow-y:auto;
   background:
@@ -68,8 +109,8 @@ button,input { font:inherit; }
     var(--cream);
   opacity:0;
   visibility:hidden;
-  transform:translateX(22px);
-  transition:opacity .7s ease,transform .7s ease,visibility .7s;
+  transform:translateX(20px);
+  transition:opacity .65s ease,transform .65s ease,visibility .65s;
 }
 
 .slide.active {
@@ -117,7 +158,7 @@ h2 {
 }
 
 .body-copy {
-  max-width:390px;
+  max-width:400px;
   margin:0;
   color:#35443a;
   font-family:'Montserrat',sans-serif;
@@ -156,119 +197,84 @@ h2 {
   background:linear-gradient(135deg,#ead9b4,#c6a15d);
 }
 
-.photo-wrap {
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.photo {
-  display:block;
-  width:100%;
-  max-height:42vh;
-  object-fit:contain;
-  border:6px solid var(--ivory);
-  outline:1px solid var(--gold);
-  box-shadow:0 12px 30px #193b2b20;
-}
-
-.photo-small {
-  display:block;
-  width:75%;
-  max-height:25vh;
-  object-fit:contain;
-  border:6px solid var(--ivory);
-  outline:1px solid var(--gold);
-}
-
 /* ENVELOPE */
 
 .envelope-slide {
-  padding:25px 20px;
-  gap:10px;
+  justify-content:center;
+  padding:60px 20px 30px;
+  gap:16px;
 }
 
-.envelope {
-  position:relative;
+.envelope-picture {
   width:100%;
-  height:58%;
-  max-height:490px;
-  min-height:300px;
-  perspective:1200px;
-  overflow:visible;
-}
-
-.envelope-image {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center;
-}
-
-/* Ачылуучу капкак */
-.flap {
-  position:absolute;
-  left:7%;
-  right:7%;
-  top:4%;
-  height:52%;
-  z-index:3;
-  transform-origin:top center;
-  transition:transform 1.25s ease,opacity 1s ease;
-  backface-visibility:hidden;
-  background:linear-gradient(145deg,#fffaf0,#eee2ce);
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  border-top:1px solid #fff;
-  filter:drop-shadow(0 5px 4px #806b4c30);
-}
-
-.envelope.open .flap {
-  transform:rotateX(180deg);
-  opacity:0;
-}
-
-.seal {
-  position:absolute;
-  z-index:4;
-  left:50%;
-  top:48%;
-  transform:translate(-50%,-50%);
-  width:76px;
-  height:76px;
-  border-radius:50%;
-  border:3px double #fff1c9;
-  outline:2px solid var(--gold);
-  background:radial-gradient(circle,#f8e5b9,#bd9651);
+  max-width:390px;
   display:flex;
   justify-content:center;
   align-items:center;
-  color:var(--emerald);
-  font-family:'Lora',serif;
-  font-size:20px;
-  transition:opacity .5s,transform .8s;
-  box-shadow:0 4px 15px #0003;
+  position:relative;
+  transition:transform 1.1s ease,opacity 1s ease;
 }
 
-.envelope.open .seal {
+.envelope-picture img {
+  display:block;
+  width:100%;
+  max-height:49vh;
+  object-fit:contain;
+}
+
+.envelope-slide.opening .envelope-picture {
+  transform:scale(1.06) translateY(-15px);
   opacity:0;
-  transform:translate(-50%,-50%) scale(.5);
+}
+
+.envelope-title {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(43px,11vw,62px);
+  line-height:1.25;
+  color:var(--emerald);
+  margin:0;
 }
 
 .envelope-bottom {
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:10px;
+  gap:12px;
 }
 
-.envelope-title {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(43px,11vw,62px);
-  line-height:1.2;
-  color:var(--emerald);
+/* PHOTO LAYOUT */
+
+.photo-wrap {
+  width:100%;
+  max-width:440px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1px solid var(--gold);
+  padding:5px;
+  background:var(--ivory);
+  box-shadow:0 10px 25px #193b2b18;
+}
+
+.photo {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:49vh;
+  object-fit:contain;
+  object-position:center;
+}
+
+.photo-small {
+  display:block;
+  width:100%;
+  max-width:310px;
+  max-height:26vh;
+  height:auto;
+  object-fit:contain;
+  border:5px solid var(--ivory);
+  outline:1px solid var(--gold);
 }
 
 /* DETAILS */
@@ -361,6 +367,7 @@ h2 {
   color:var(--emerald);
   font-size:11px;
   font-weight:700;
+  cursor:pointer;
 }
 
 .choice button.selected {
@@ -375,9 +382,9 @@ h2 {
 }
 
 @media(max-height:720px) {
-  .slide { padding-top:22px; padding-bottom:22px; gap:12px; }
-  .envelope { height:52%; }
-  .photo { max-height:35vh; }
+  .slide { padding-top:48px; padding-bottom:20px; gap:12px; }
+  .envelope-picture img { max-height:43vh; }
+  .photo { max-height:40vh; }
 }
 </style>
 </head>
@@ -385,29 +392,35 @@ h2 {
 <body>
 
 <audio id="weddingMusic" loop preload="auto">
-  <source src="./kyszajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
+  <source src="./kyzsajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
 </audio>
 
 <main class="app">
 
+<button class="music-control" id="musicToggle"
+        type="button" aria-label="Музыканы күйгүзүү же өчүрүү">
+  <svg id="musicIcon" viewBox="0 0 24 24">
+    <path d="M9 18V5l12-2v13"></path>
+    <circle cx="6" cy="18" r="3"></circle>
+    <circle cx="18" cy="16" r="3"></circle>
+  </svg>
+</button>
+
 <!-- 1. ENVELOPE -->
+
 <section class="slide envelope-slide active" id="slide0">
 
-  <div class="envelope" id="envelope">
-    <img class="envelope-image"
-         src="./IMG_9930.jpeg"
-         alt="Гүлдүү үйлөнүү чакыруусу">
-
-    <div class="flap"></div>
-    <div class="seal">А ♡ А</div>
+  <div class="envelope-picture">
+    <img src="./IMG_9930.jpeg"
+         alt="Гүлдөр менен кооздолгон үйлөнүү чакыруусу">
   </div>
 
   <div class="envelope-bottom">
     <div class="eyebrow">Сиздерге өзгөчө чакыруу</div>
 
-    <div class="envelope-title">
+    <h1 class="envelope-title">
       Айбек & Айтурган
-    </div>
+    </h1>
 
     <button class="btn gold" id="openInvitation">
       ЧАКЫРУУНУ АЧУУ
@@ -417,6 +430,7 @@ h2 {
 </section>
 
 <!-- 2. INVITATION -->
+
 <section class="slide" id="slide1">
 
   <div class="eyebrow">Үйлөнүү тоюна чакыруу</div>
@@ -440,7 +454,8 @@ h2 {
 
 </section>
 
-<!-- 3. COUPLE -->
+<!-- 3. COUPLE PHOTO -->
+
 <section class="slide" id="slide2">
 
   <div class="eyebrow">Биздин сүйүү баяныбыз</div>
@@ -462,6 +477,7 @@ h2 {
 </section>
 
 <!-- 4. BOUQUET -->
+
 <section class="slide" id="slide3">
 
   <div class="eyebrow">Бактылуу күндүн кубанычы</div>
@@ -482,6 +498,7 @@ h2 {
 </section>
 
 <!-- 5. DATE AND PLACE -->
+
 <section class="slide" id="slide4">
 
   <div class="eyebrow">Тойдун салтанаттуу күнү</div>
@@ -490,11 +507,9 @@ h2 {
     Күнүбүздү белгилеп коюңуз
   </h2>
 
-  <div class="photo-wrap">
-    <img class="photo-small"
-         src="./envelope-reference.jpeg"
-         alt="Той шакектери">
-  </div>
+  <img class="photo-small"
+       src="./envelope-reference.jpeg"
+       alt="Той шакектери">
 
   <div class="details-card">
 
@@ -521,6 +536,7 @@ h2 {
 </section>
 
 <!-- 6. GUEST MESSAGE -->
+
 <section class="slide" id="slide5">
 
   <div class="eyebrow">Сиздер үчүн өзгөчө күн</div>
@@ -552,6 +568,7 @@ h2 {
 </section>
 
 <!-- 7. RSVP -->
+
 <section class="slide" id="slide6">
 
   <div class="eyebrow">Катышууңузду тастыктаңыз</div>
@@ -575,15 +592,15 @@ h2 {
     <label>Тойго катышасызбы?</label>
 
     <div class="choice">
-      <button type="button"
-              id="yesBtn"
-              class="selected">
+
+      <button type="button" id="yesBtn" class="selected">
         Ооба, келем
       </button>
 
       <button type="button" id="noBtn">
         Келе албайм
       </button>
+
     </div>
 
     <button class="btn gold"
@@ -607,8 +624,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const slides = Array.from(document.querySelectorAll('.slide'));
   const openButton = document.getElementById('openInvitation');
-  const envelope = document.getElementById('envelope');
   const music = document.getElementById('weddingMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  const musicIcon = document.getElementById('musicIcon');
+  const envelopeSlide = document.getElementById('slide0');
 
   let currentSlide = 0;
   let timer = null;
@@ -621,6 +640,47 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     currentSlide = index;
   }
+
+  function updateMusicButton() {
+    if (!music.paused) {
+      musicToggle.classList.add('playing');
+      musicToggle.setAttribute('aria-label','Музыканы өчүрүү');
+      musicIcon.innerHTML =
+        '<path d="M9 18V5l12-2v13"></path>' +
+        '<circle cx="6" cy="18" r="3"></circle>' +
+        '<circle cx="18" cy="16" r="3"></circle>';
+    } else {
+      musicToggle.classList.remove('playing');
+      musicToggle.setAttribute('aria-label','Музыканы күйгүзүү');
+      musicIcon.innerHTML =
+        '<path d="M9 18V5l12-2v13"></path>' +
+        '<circle cx="6" cy="18" r="3"></circle>' +
+        '<circle cx="18" cy="16" r="3"></circle>' +
+        '<path d="M3 3l18 18"></path>';
+    }
+  }
+
+  async function playMusic() {
+    try {
+      await music.play();
+      updateMusicButton();
+    } catch (error) {
+      updateMusicButton();
+      console.log('Музыканы ойнотуу үчүн баскычты кайра басыңыз.', error);
+    }
+  }
+
+  musicToggle.addEventListener('click', function () {
+    if (music.paused) {
+      playMusic();
+    } else {
+      music.pause();
+      updateMusicButton();
+    }
+  });
+
+  music.addEventListener('play', updateMusicButton);
+  music.addEventListener('pause', updateMusicButton);
 
   function nextSlide() {
     if (currentSlide >= 1 && currentSlide < 5) {
@@ -637,17 +697,14 @@ document.addEventListener('DOMContentLoaded', function () {
     if (started) return;
     started = true;
 
-    envelope.classList.add('open');
+    playMusic();
 
-    music.volume = 0.65;
-    music.play().catch(function(error) {
-      console.error('Музыка ойнотулган жок:', error);
-    });
+    envelopeSlide.classList.add('opening');
 
-    setTimeout(function() {
+    setTimeout(function () {
       showSlide(1);
       timer = setTimeout(nextSlide, 6500);
-    }, 1300);
+    }, 1000);
 
   });
 
@@ -693,6 +750,8 @@ document.addEventListener('DOMContentLoaded', function () {
     window.location.href = whatsappUrl;
 
   });
+
+  updateMusicButton();
 
 });
 </script>
