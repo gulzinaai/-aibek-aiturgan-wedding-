@@ -121,6 +121,12 @@ width:100%;max-width:360px;padding:14px;margin:8px;
 border:1px solid #c8b58e;background:#fffaf2;
 border-radius:8px;font-family:inherit;font-size:14px;color:#35463c
 }
+
+.rsvp-button{
+background:#526b59;
+padding:15px 30px;
+font-size:13px;
+}
 </style>
 </head>
 
@@ -185,24 +191,33 @@ border-radius:8px;font-family:inherit;font-size:14px;color:#35463c
 <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Кафе+Жетиген+Шекафтар">КАРТАДАН КӨРҮҮ</a>
 </section>
 
-<!-- 6. КААЛОО -->
+<!-- 6. КААЛОО ЖАНА RSVP БАСкЫЧЫ -->
 <section class="slide" id="slide5">
 <div class="script">Сиздерди күтөбүз!</div>
 <p>Бул өзгөчө күнү биз менен бирге болуп, ак тилегиңиздерди айтып, кубанычыбызга ортоктош болсоңуздар, биз үчүн чоң бакыт.</p>
+
+<button class="rsvp-button" onclick="showSlide(6)">
+КЕЛЕ АЛАРЫҢЫЗДЫ БИЛДИРИҢИЗ ♡
+</button>
+
 <div class="footer">Ынтымак жана сүйүү менен...</div>
 </section>
 
-<!-- 7. RSVP -->
+<!-- 7. RSVP — WHATSAPP -->
 <section class="slide" id="slide6">
 <div class="small gold">ЖООБУҢУЗДУ БИЛДИРИҢИЗ</div>
 <div class="script">Келесизби?</div>
 <p>Келериңизди алдын ала билдирип коюңуз.</p>
+
 <input id="guestName" type="text" placeholder="Атыңызды жазыңыз">
+
 <select id="attendance">
 <option value="Ооба, сөзсүз келем">Ооба, сөзсүз келем</option>
 <option value="Тилекке каршы, келе албайм">Тилекке каршы, келе албайм</option>
 </select>
+
 <button onclick="sendRSVP()">ЖООП ЖӨНӨТҮҮ</button>
+
 <div class="footer">Айбек &amp; Айтурган ♡</div>
 </section>
 
