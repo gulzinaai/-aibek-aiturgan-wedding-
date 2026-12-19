@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#073b2e">
-<title>Айбек & Айтурган | Үйлөнүү тою</title>
+<title>Айбек & Айтургандын үйлөнүү тою</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,15 +20,13 @@
   --ivory:#fffaf1;
   --gold:#c6a15d;
   --dark:#27372e;
-  --muted:#716b5e;
 }
 
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 
 html,body {
   margin:0;
+  width:100%;
   min-height:100%;
   font-family:'Montserrat',sans-serif;
   background:var(--deep);
@@ -42,19 +40,16 @@ body {
   align-items:center;
 }
 
-button,input {
-  font:inherit;
-}
+button,input { font:inherit; }
 
 .app {
+  position:relative;
   width:100%;
   max-width:520px;
   height:100vh;
-  min-height:600px;
-  position:relative;
+  min-height:620px;
   overflow:hidden;
   background:var(--cream);
-  box-shadow:0 0 50px #0005;
 }
 
 .slide {
@@ -62,19 +57,19 @@ button,input {
   inset:0;
   display:flex;
   flex-direction:column;
-  align-items:center;
   justify-content:center;
+  align-items:center;
   gap:17px;
-  padding:35px 26px;
+  padding:34px 25px;
   text-align:center;
   overflow-y:auto;
+  background:
+    radial-gradient(circle at top left,#e8dfca 0,transparent 36%),
+    var(--cream);
   opacity:0;
   visibility:hidden;
-  transform:translateX(25px);
+  transform:translateX(22px);
   transition:opacity .7s ease,transform .7s ease,visibility .7s;
-  background:
-    radial-gradient(circle at top left,#e8dfca 0,transparent 35%),
-    var(--cream);
 }
 
 .slide.active {
@@ -90,7 +85,6 @@ button,input {
   inset:13px;
   border:1px solid #c6a15d80;
   pointer-events:none;
-  z-index:0;
 }
 
 .slide > * {
@@ -99,37 +93,37 @@ button,input {
 }
 
 .eyebrow {
+  color:var(--green);
   font-size:11px;
+  font-weight:700;
   letter-spacing:2.5px;
   line-height:1.8;
-  font-weight:700;
-  color:var(--green);
   text-transform:uppercase;
 }
 
 .script {
   font-family:'Great Vibes',cursive;
-  font-weight:400;
   color:var(--emerald);
+  font-weight:400;
 }
 
 h2 {
   font-family:'Lora',serif;
   font-size:clamp(24px,6vw,33px);
   line-height:1.4;
-  color:var(--emerald);
   font-weight:600;
+  color:var(--emerald);
   margin:0;
 }
 
 .body-copy {
+  max-width:390px;
+  margin:0;
+  color:#35443a;
   font-family:'Montserrat',sans-serif;
   font-size:14px;
-  line-height:1.85;
+  line-height:1.9;
   font-weight:500;
-  color:#35443a;
-  margin:0;
-  max-width:390px;
 }
 
 .gold-line {
@@ -139,15 +133,15 @@ h2 {
   flex-shrink:0;
 }
 
-.corner-flower {
+.flower {
   color:var(--gold);
-  font-size:23px;
+  font-size:24px;
 }
 
 .btn {
   border:1px solid var(--gold);
   border-radius:40px;
-  padding:15px 25px;
+  padding:15px 24px;
   color:var(--ivory);
   background:var(--emerald);
   font-size:12px;
@@ -155,30 +149,24 @@ h2 {
   font-weight:700;
   cursor:pointer;
   box-shadow:0 5px 18px #073b2e25;
-  transition:.25s;
-}
-
-.btn:active {
-  transform:scale(.96);
 }
 
 .btn.gold {
-  background:linear-gradient(135deg,#e9d5a8,#c6a15d);
   color:#243629;
+  background:linear-gradient(135deg,#ead9b4,#c6a15d);
 }
 
 .photo-wrap {
   width:100%;
   display:flex;
-  justify-content:center;
   align-items:center;
-  flex-shrink:0;
+  justify-content:center;
 }
 
 .photo {
   display:block;
   width:100%;
-  max-height:43vh;
+  max-height:42vh;
   object-fit:contain;
   border:6px solid var(--ivory);
   outline:1px solid var(--gold);
@@ -188,76 +176,115 @@ h2 {
 .photo-small {
   display:block;
   width:75%;
-  max-height:29vh;
+  max-height:25vh;
   object-fit:contain;
   border:6px solid var(--ivory);
   outline:1px solid var(--gold);
-  box-shadow:0 12px 30px #193b2b20;
 }
 
-/* FIRST PAGE */
+/* ENVELOPE */
 
 .envelope-slide {
-  justify-content:flex-start;
-  gap:0;
-  padding:30px 22px 25px;
+  padding:25px 20px;
+  gap:10px;
 }
 
-.envelope-image-wrap {
+.envelope {
+  position:relative;
   width:100%;
-  height:57%;
-  min-height:280px;
-  max-height:480px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  flex-shrink:0;
+  height:58%;
+  max-height:490px;
+  min-height:300px;
+  perspective:1200px;
+  overflow:visible;
 }
 
 .envelope-image {
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
   object-fit:contain;
-  display:block;
-  transition:transform 1s ease,opacity 1s ease;
+  object-position:center;
 }
 
-.envelope-slide.opening .envelope-image {
-  transform:scale(.94);
-  opacity:.5;
+/* Ачылуучу капкак */
+.flap {
+  position:absolute;
+  left:7%;
+  right:7%;
+  top:4%;
+  height:52%;
+  z-index:3;
+  transform-origin:top center;
+  transition:transform 1.25s ease,opacity 1s ease;
+  backface-visibility:hidden;
+  background:linear-gradient(145deg,#fffaf0,#eee2ce);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  border-top:1px solid #fff;
+  filter:drop-shadow(0 5px 4px #806b4c30);
 }
 
-.envelope-title {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(43px,11vw,62px);
-  line-height:1.25;
+.envelope.open .flap {
+  transform:rotateX(180deg);
+  opacity:0;
+}
+
+.seal {
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:48%;
+  transform:translate(-50%,-50%);
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  border:3px double #fff1c9;
+  outline:2px solid var(--gold);
+  background:radial-gradient(circle,#f8e5b9,#bd9651);
+  display:flex;
+  justify-content:center;
+  align-items:center;
   color:var(--emerald);
-  margin:12px 0;
+  font-family:'Lora',serif;
+  font-size:20px;
+  transition:opacity .5s,transform .8s;
+  box-shadow:0 4px 15px #0003;
+}
+
+.envelope.open .seal {
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.5);
 }
 
 .envelope-bottom {
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:12px;
-  margin-top:10px;
+  gap:10px;
+}
+
+.envelope-title {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(43px,11vw,62px);
+  line-height:1.2;
+  color:var(--emerald);
 }
 
 /* DETAILS */
 
 .details-card {
   width:100%;
+  padding:22px 18px;
   background:var(--emerald);
   color:var(--ivory);
-  padding:23px 18px;
   border:1px solid var(--gold);
   box-shadow:0 12px 30px #073b2e25;
 }
 
 .details-card h2 {
   color:#f6e4bd;
-  font-size:24px;
+  font-size:23px;
 }
 
 .detail-row {
@@ -267,26 +294,24 @@ h2 {
   line-height:1.8;
 }
 
-.detail-row:last-child {
-  border-bottom:0;
-}
+.detail-row:last-child { border:0; }
 
 .detail-label {
   display:block;
+  color:#e2c68f;
   font-size:10px;
   letter-spacing:2px;
-  color:#e2c68f;
-  margin-bottom:4px;
   font-weight:700;
+  margin-bottom:4px;
 }
 
 .map-link {
   display:inline-block;
+  padding:13px 22px;
+  border-radius:30px;
   color:var(--emerald);
   background:#e8d4a9;
   text-decoration:none;
-  border-radius:30px;
-  padding:13px 22px;
   font-size:11px;
   font-weight:700;
   letter-spacing:1px;
@@ -297,28 +322,27 @@ h2 {
 .rsvp-box {
   width:100%;
   max-width:360px;
+  padding:22px 20px;
   background:var(--ivory);
   border:1px solid var(--gold);
-  padding:23px 20px;
   box-shadow:0 12px 35px #073b2e16;
 }
 
 .rsvp-box label {
   display:block;
   text-align:left;
-  font-size:12px;
-  font-weight:700;
   margin:15px 0 7px;
   color:var(--emerald);
+  font-size:12px;
+  font-weight:700;
 }
 
 .rsvp-box input {
   width:100%;
+  padding:13px;
   border:1px solid #c9bea9;
   border-radius:8px;
-  padding:13px;
   background:white;
-  color:#26382d;
   font-size:14px;
 }
 
@@ -332,12 +356,11 @@ h2 {
   flex:1;
   padding:12px 5px;
   border:1px solid var(--gold);
+  border-radius:8px;
   background:white;
   color:var(--emerald);
-  border-radius:8px;
   font-size:11px;
   font-weight:700;
-  cursor:pointer;
 }
 
 .choice button.selected {
@@ -346,29 +369,15 @@ h2 {
 }
 
 .footer-note {
+  color:#716b5e;
   font-size:10px;
-  color:var(--muted);
   letter-spacing:1px;
 }
 
 @media(max-height:720px) {
-  .slide {
-    padding-top:23px;
-    padding-bottom:23px;
-    gap:12px;
-  }
-
-  .envelope-image-wrap {
-    height:52%;
-  }
-
-  .photo {
-    max-height:36vh;
-  }
-
-  .photo-small {
-    max-height:24vh;
-  }
+  .slide { padding-top:22px; padding-bottom:22px; gap:12px; }
+  .envelope { height:52%; }
+  .photo { max-height:35vh; }
 }
 </style>
 </head>
@@ -376,7 +385,7 @@ h2 {
 <body>
 
 <audio id="weddingMusic" loop preload="auto">
-  <source src="kyszajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
+  <source src="./kyszajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
 </audio>
 
 <main class="app">
@@ -384,11 +393,13 @@ h2 {
 <!-- 1. ENVELOPE -->
 <section class="slide envelope-slide active" id="slide0">
 
-  <div class="envelope-image-wrap">
-    <img
-      class="envelope-image"
-      src="IMG_9930.jpeg"
-      alt="Гүлдөр менен кооздолгон үйлөнүү чакыруусу">
+  <div class="envelope" id="envelope">
+    <img class="envelope-image"
+         src="./IMG_9930.jpeg"
+         alt="Гүлдүү үйлөнүү чакыруусу">
+
+    <div class="flap"></div>
+    <div class="seal">А ♡ А</div>
   </div>
 
   <div class="envelope-bottom">
@@ -405,12 +416,11 @@ h2 {
 
 </section>
 
-<!-- 2. MAIN INVITATION -->
+<!-- 2. INVITATION -->
 <section class="slide" id="slide1">
 
   <div class="eyebrow">Үйлөнүү тоюна чакыруу</div>
-
-  <div class="corner-flower">✧ ❀ ✧</div>
+  <div class="flower">✧ ❀ ✧</div>
 
   <h2 class="script" style="font-size:54px">
     Айбек & Айтурган
@@ -426,17 +436,19 @@ h2 {
     Ак батаңыздар менен төрүбүздөн орун алыңыздар!
   </p>
 
-  <div class="corner-flower">❧</div>
+  <div class="flower">❧</div>
 
 </section>
 
-<!-- 3. COUPLE PHOTO -->
+<!-- 3. COUPLE -->
 <section class="slide" id="slide2">
 
   <div class="eyebrow">Биздин сүйүү баяныбыз</div>
 
   <div class="photo-wrap">
-    <img class="photo" src="IMG_9937.jpeg" alt="Айбек жана Айтурган">
+    <img class="photo"
+         src="./IMG_9937.jpeg"
+         alt="Айбек жана Айтурган">
   </div>
 
   <h2 class="script" style="font-size:48px">
@@ -449,13 +461,15 @@ h2 {
 
 </section>
 
-<!-- 4. BOUQUET PHOTO -->
+<!-- 4. BOUQUET -->
 <section class="slide" id="slide3">
 
   <div class="eyebrow">Бактылуу күндүн кубанычы</div>
 
   <div class="photo-wrap">
-    <img class="photo" src="IMG_9938.jpeg" alt="Гүлдесте">
+    <img class="photo"
+         src="./IMG_9938.jpeg"
+         alt="Гүлдесте">
   </div>
 
   <h2>Сиздерди күтөбүз!</h2>
@@ -477,13 +491,14 @@ h2 {
   </h2>
 
   <div class="photo-wrap">
-    <img class="photo-small" src="envelope-reference.jpeg" alt="Той шакектери">
+    <img class="photo-small"
+         src="./envelope-reference.jpeg"
+         alt="Той шакектери">
   </div>
 
   <div class="details-card">
 
     <h2>25 ДЕКАБРЬ 2026</h2>
-
     <div class="gold-line" style="margin:13px auto"></div>
 
     <div class="detail-row">
@@ -509,8 +524,7 @@ h2 {
 <section class="slide" id="slide5">
 
   <div class="eyebrow">Сиздер үчүн өзгөчө күн</div>
-
-  <div class="corner-flower">✧ ❀ ✧</div>
+  <div class="flower">✧ ❀ ✧</div>
 
   <h2 class="script" style="font-size:55px">
     Сиздерди күтөбүз!
@@ -554,26 +568,27 @@ h2 {
 
     <label for="guestName">Атыңыз</label>
 
-    <input
-      id="guestName"
-      type="text"
-      placeholder="Атыңызды жазыңыз">
+    <input id="guestName"
+           type="text"
+           placeholder="Атыңызды жазыңыз">
 
     <label>Тойго катышасызбы?</label>
 
     <div class="choice">
-
-      <button type="button" id="yesBtn" class="selected">
+      <button type="button"
+              id="yesBtn"
+              class="selected">
         Ооба, келем
       </button>
 
       <button type="button" id="noBtn">
         Келе албайм
       </button>
-
     </div>
 
-    <button class="btn gold" id="sendRsvp" style="width:100%">
+    <button class="btn gold"
+            id="sendRsvp"
+            style="width:100%">
       WHATSAPP'КА ЖӨНӨТҮҮ
     </button>
 
@@ -592,7 +607,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const slides = Array.from(document.querySelectorAll('.slide'));
   const openButton = document.getElementById('openInvitation');
-  const envelopeSlide = document.getElementById('slide0');
+  const envelope = document.getElementById('envelope');
   const music = document.getElementById('weddingMusic');
 
   let currentSlide = 0;
@@ -604,7 +619,6 @@ document.addEventListener('DOMContentLoaded', function () {
     slides.forEach(function(slide, i) {
       slide.classList.toggle('active', i === index);
     });
-
     currentSlide = index;
   }
 
@@ -621,21 +635,19 @@ document.addEventListener('DOMContentLoaded', function () {
   openButton.addEventListener('click', function () {
 
     if (started) return;
-
     started = true;
 
-    envelopeSlide.classList.add('opening');
+    envelope.classList.add('open');
 
     music.volume = 0.65;
-
     music.play().catch(function(error) {
-      console.log('Музыка:', error);
+      console.error('Музыка ойнотулган жок:', error);
     });
 
     setTimeout(function() {
       showSlide(1);
       timer = setTimeout(nextSlide, 6500);
-    }, 900);
+    }, 1300);
 
   });
 
