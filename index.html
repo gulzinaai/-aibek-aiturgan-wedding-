@@ -1,47 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="ky">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Айбек & Айтурган — Үйлөнүү тою</title>
+<title>Айбек & Айтурган | Үйлөнүү тоюна чакыруу</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --cream: #f4eee2;
-  --green: #536f5d;
-  --gold: #b99b60;
-  --dark: #344b3d;
-}
-
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html, body {
-  margin: 0;
+body {
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   overflow: hidden;
-  background: var(--cream);
-  color: var(--dark);
+  background: #eee8dc;
+  color: #254b3c;
   font-family: 'Lora', serif;
 }
 
-.stage {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: var(--cream);
-}
-
 .page {
-  position: absolute;
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -49,446 +33,402 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 42px 22px 55px;
-  text-align: center;
+  padding: 24px;
+  background: #eee8dc;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
-  transition: opacity 1s ease, transform 1s ease, visibility 1s;
-  overflow: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
 }
 
 .page.active {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
   z-index: 2;
-}
-
-.full-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.cover-content {
-  position: absolute;
-  left: 15px;
-  right: 15px;
-  bottom: 12%;
-  z-index: 3;
-  color: white;
-  text-shadow: 0 2px 12px rgba(0,0,0,.28);
-}
-
-.eyebrow {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 12px;
-  letter-spacing: 3px;
-  line-height: 1.8;
-  text-transform: uppercase;
-}
-
-.names {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(43px, 11vw, 68px);
-  line-height: 1.25;
-  margin: 5px 0 28px;
-}
-
-.open-button {
-  border: 1px solid #e7d5a4;
-  background: var(--green);
-  color: white;
-  border-radius: 50px;
-  padding: 19px 38px;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
-  letter-spacing: 2px;
-  cursor: pointer;
-}
-
-.music-button {
-  position: fixed;
-  z-index: 20;
-  top: 22px;
-  right: 20px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid var(--gold);
-  background: var(--green);
-  color: white;
-  font-size: 22px;
-  display: none;
-  cursor: pointer;
-}
-
-.paper {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.paper-text {
-  position: relative;
-  z-index: 3;
-  width: 86%;
-  padding: 20px;
-  background: rgba(248,244,235,.82);
-  color: var(--dark);
-  border-radius: 4px;
 }
 
 .script {
   font-family: 'Great Vibes', cursive;
-  color: var(--green);
-  font-size: clamp(43px, 10vw, 62px);
-  line-height: 1.2;
-  margin: 12px 0 20px;
 }
 
-.body-text {
-  font-size: 17px;
-  line-height: 1.9;
-  max-width: 480px;
-  margin: 16px auto;
+.small-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
-.gold-line {
-  width: 95px;
+.gold {
+  color: #aa8951;
+}
+
+/* 1–3. КОНВЕРТ */
+
+.envelope-page {
+  padding: 0;
+  background: #eee8dc;
+}
+
+.envelope-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: envelopeScene 12s ease-in-out forwards;
+}
+
+.envelope-image:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.envelope-image:nth-child(2) {
+  animation-delay: 4s;
+}
+
+.envelope-image:nth-child(3) {
+  animation-delay: 8s;
+}
+
+@keyframes envelopeScene {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  10%, 28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  38%, 100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+/* 4. ЧАКЫРУУ ТЕКСТИ */
+
+.invitation {
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  animation: appear 1.5s ease both;
+}
+
+.invitation .top {
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 13vw, 82px);
+  line-height: 1.15;
+  color: #28533f;
+}
+
+.ampersand {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #b3935d;
+  margin: 5px 0;
+}
+
+.invitation-line {
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 28px;
+  color: #5e6258;
+}
+
+.decor-line {
+  width: 65px;
   height: 1px;
-  background: var(--gold);
+  background: #b3935d;
   margin: 25px auto;
 }
 
-.photo-page {
-  padding: 0;
-  background: var(--cream);
+/* 5. ЖУБАЙЛАРДЫН СҮРӨТҮ */
+
+.couple-page {
+  padding: 20px;
 }
 
-.photo-page img {
+.couple-photo {
   width: 100%;
-  height: 100%;
+  max-width: 460px;
+  height: 75vh;
   object-fit: contain;
-  display: block;
+  animation: appear 1.5s ease both;
 }
 
-.photo-caption {
-  position: absolute;
-  z-index: 3;
-  bottom: 8%;
-  left: 7%;
-  right: 7%;
-  padding: 12px;
-  color: white;
-  background: rgba(40,45,35,.35);
-  font-size: 16px;
-  line-height: 1.6;
+/* 6. ТОЙ МААЛЫМАТЫ */
+
+.details-page {
+  padding: 30px 20px;
+  justify-content: center;
+  text-align: center;
 }
 
-.gallery-page {
-  padding: 65px 18px 35px;
-}
-
-.gallery-title {
+.details-title {
   font-family: 'Great Vibes', cursive;
-  font-size: 48px;
-  color: var(--gold);
+  font-size: 55px;
   margin-bottom: 20px;
 }
 
-.gallery-main {
-  width: 100%;
-  height: 48vh;
-  object-fit: contain;
-  display: block;
+.details-info {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 2;
+  font-size: 14px;
+  color: #4d574d;
 }
 
-.gallery-bottom {
+.details-info strong {
+  color: #28533f;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.details-photos {
   display: flex;
   width: 100%;
-  height: 22vh;
+  max-width: 440px;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 30px;
+  align-items: center;
+  justify-content: center;
 }
 
-.gallery-bottom img {
-  width: 50%;
-  height: 100%;
+.details-photos img {
+  width: calc(50% - 6px);
+  height: 190px;
   object-fit: contain;
-  display: block;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
 }
 
-.info-title {
+/* 7. RSVP */
+
+.rsvp-page {
+  text-align: center;
+  padding: 25px;
+}
+
+.rsvp-title {
   font-family: 'Great Vibes', cursive;
-  color: var(--green);
-  font-size: 54px;
-  margin: 15px 0;
+  font-size: 58px;
+  margin-bottom: 15px;
 }
 
-.info-box {
-  width: 100%;
-  max-width: 430px;
-  padding: 25px 12px;
-  border-top: 1px solid var(--gold);
-  border-bottom: 1px solid var(--gold);
-  margin: 18px 0;
-}
-
-.info-box p {
-  font-size: 17px;
-  line-height: 1.8;
-  margin: 10px 0;
-}
-
-.rsvp-input {
-  width: 100%;
-  max-width: 360px;
-  padding: 16px;
-  margin: 8px;
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  background: rgba(255,255,255,.6);
-  font-size: 16px;
-  font-family: 'Lora', serif;
+.rsvp-text {
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 340px;
+  color: #5d6259;
 }
 
 .rsvp-button {
-  margin-top: 18px;
-  border: none;
-  border-radius: 40px;
-  padding: 17px 32px;
-  background: var(--green);
-  color: white;
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 28px;
+  background: #28533f;
+  color: #fff;
+  text-decoration: none;
   font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
   letter-spacing: 1px;
-  font-size: 13px;
+  border-radius: 2px;
+}
+
+.footer-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  margin-top: 50px;
+  color: #28533f;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-height: 700px) {
-  .page { padding-top: 25px; padding-bottom: 30px; }
-  .gallery-main { height: 42vh; }
-  .gallery-bottom { height: 19vh; }
+  .details-photos img {
+    height: 135px;
+  }
+
+  .details-title {
+    font-size: 45px;
+  }
+
+  .couple-photo {
+    height: 68vh;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="stage">
+<!-- МУЗЫКА -->
+<audio id="music" loop preload="auto">
+  <source src="kyzsajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
+</audio>
 
-<!-- 1. ЖАБЫК КОНВЕРТ -->
-<section class="page active" id="page0">
-  <img class="full-image"
-       src="2A4769C6-CAEB-4446-9334-6010F76572DA.png"
-       alt="Жабык чакыруу конверти">
-
-  <div class="cover-content">
-    <div class="eyebrow">Сизди үйлөнүү тоюбузга чакырабыз</div>
-    <div class="names">Айбек & Айтурган</div>
-    <button class="open-button" onclick="openInvitation()">
-      ЧАКЫРУУНУ АЧУУ ♡
-    </button>
-  </div>
-</section>
-
-<!-- 2. АЧЫЛГАН КОНВЕРТ -->
-<section class="page photo-page" id="page1">
-  <img class="full-image"
-       src="9D141CD4-2E24-4AC9-9D8E-BDB325124F4F.png"
-       alt="Ачылган чакыруу конверти">
-</section>
-
-<!-- 3. КОНВЕРТТИН ИЧИНЕН ЧЫККАН ЧАКЫРУУ БАРАКЧАСЫ -->
-<section class="page" id="page2">
-  <img class="paper"
+<!-- 1–3. КОНВЕРТ -->
+<section class="page envelope-page active" id="page1">
+  <img class="envelope-image"
        src="DB485E00-3B24-41B5-A907-FA1A5D6541D3.png"
+       alt="Жабык конверт">
+
+  <img class="envelope-image"
+       src="9D141CD4-2E24-4AC9-9D8E-BDB325124F4F.png"
+       alt="Ачылган конверт">
+
+  <img class="envelope-image"
+       src="2A4769C6-CAEB-4446-9334-6010F76572DA.png"
        alt="Чакыруу баракчасы">
 </section>
 
-<!-- 4. КОШ КЕЛИҢИЗДЕР -->
-<section class="page" id="page3">
-  <div class="paper-text">
-    <div class="eyebrow">Урматтуу жакындарыбыз!</div>
-    <div class="script">Айбек & Айтурган</div>
-    <div class="gold-line"></div>
-    <p class="body-text">
-      Сиздерди жашообуздагы өзгөчө жана бактылуу күнгө —
-      үйлөнүү тообузга күбө болуп, кубанычыбызды тең
-      бөлүшүүгө чакырабыз!
+<!-- 4. ЧАКЫРУУ -->
+<section class="page" id="page2">
+  <div class="invitation">
+    <p class="top gold">СҮЙҮҮБҮЗДҮН БАШТАЛЫШЫ</p>
+
+    <div class="names">Айбек</div>
+    <div class="ampersand">&</div>
+    <div class="names">Айтурган</div>
+
+    <div class="decor-line"></div>
+
+    <p class="invitation-line">
+      Урматтуу жакындарыбыз!<br>
+      Сиздерди жашообуздагы эң маанилүү күнгө —
+      үйлөнүү тоюбузга күбө болууга чакырабыз.
     </p>
   </div>
 </section>
 
 <!-- 5. ЖУБАЙЛАР -->
-<section class="page photo-page" id="page4">
-  <img class="full-image" src="IMG_9937.jpeg"
-       alt="Айбек жана Айтурган">
-  <div class="photo-caption">
-    Эки жүрөк — бир тагдыр.
-  </div>
+<section class="page couple-page" id="page3">
+  <img
+    class="couple-photo"
+    src="IMG_9937.jpeg"
+    alt="Айбек жана Айтурган">
 </section>
 
-<!-- 6. СҮЙҮҮ МЕНЕН -->
-<section class="page gallery-page" id="page5">
-  <div class="gallery-title">Сүйүү менен...</div>
-  <p class="body-text">Ар бир көз ирмем — өзүнчө бир эстелик.</p>
+<!-- 6. ТОЙ МААЛЫМАТЫ -->
+<section class="page details-page" id="page4">
+  <div class="details-title">Тойго чакырабыз</div>
 
-  <img class="gallery-main"
-       src="IMG_9938.jpeg"
-       alt="Гүлдесте менен жубайлар">
+  <div class="details-info">
+    <p class="gold">КҮНҮ</p>
+    <strong>25.12.2026</strong>
 
-  <div class="gallery-bottom">
-    <img src="envelope-reference.jpeg" alt="Нике шакектери">
-    <img src="9D141CD4-2E24-4AC9-9D8E-BDB325124F4F.png"
-         alt="Чакыруу конверти">
-  </div>
-</section>
+    <p class="gold" style="margin-top:12px;">УБАКТЫСЫ</p>
+    <strong>18:00</strong>
 
-<!-- 7. ТОЙ МААЛЫМАТЫ -->
-<section class="page" id="page6">
-  <div class="eyebrow">Кубанычтуу күнүбүздө</div>
-  <div class="info-title">Күтөбүз!</div>
-  <div class="gold-line"></div>
+    <p class="gold" style="margin-top:12px;">ӨТҮҮЧҮ ЖЕРИ</p>
+    <strong>«Жетиген» кафеси</strong>
 
-  <div class="info-box">
-    <p>♡ <b>25-декабрь, 2026-жыл</b></p>
-    <p>Жума күнү</p>
-    <p>Саат <b>18:00</b></p>
-    <div class="gold-line"></div>
-    <p><b>Кафе «Жетиген»</b></p>
     <p>Шекафтар айылы</p>
   </div>
+
+  <div class="details-photos">
+    <img src="IMG_9938.jpeg" alt="Кол кармашкан сүрөт">
+    <img src="envelope-reference.jpeg" alt="Шакектер">
+  </div>
 </section>
 
-<!-- 8. RSVP -->
-<section class="page" id="page7">
-  <div class="eyebrow">Сиздерди күтөбүз</div>
-  <div class="info-title">Келесизби?</div>
-  <p class="body-text">
-    Келериңиз тууралуу алдын ала кабарлап коюңуз.
+<!-- 7. RSVP -->
+<section class="page rsvp-page" id="page5">
+  <div class="rsvp-title">Сизди күтөбүз!</div>
+
+  <p class="rsvp-text">
+    Биздин кубанычыбызды бөлүшүп,
+    тоюбуздун кадырлуу коногу болуңуз.
+    Келериңизди алдын ала билдирип коюуңузду өтүнөбүз.
   </p>
 
-  <input class="rsvp-input" id="guestName"
-         type="text" placeholder="Атыңызды жазыңыз">
+  <a
+    class="rsvp-button"
+    href="https://wa.me/996707008055?text=Саламатсыздарбы!%20Тойго%20катышуумду%20билдирем."
+    target="_blank">
+    WhatsApp аркылуу жооп берүү
+  </a>
 
-  <select class="rsvp-input" id="attendance">
-    <option value="Ооба, сөзсүз келем">Ооба, сөзсүз келем</option>
-    <option value="Тилекке каршы, келе албайм">Келе албайм</option>
-  </select>
-
-  <button class="rsvp-button" onclick="sendRSVP()">
-    ЖООП ЖӨНӨТҮҮ
-  </button>
+  <div class="footer-names">Айбек & Айтурган</div>
+  <p class="small-text gold" style="margin-top:15px;">
+    25 ДЕКАБРЬ 2026
+  </p>
 </section>
 
-</div>
-
-<button class="music-button" id="musicBtn"
-        onclick="toggleMusic()">♫</button>
-
-<audio id="weddingMusic" loop preload="auto">
-  <source src="kyzsajjkal_kabylova_-_baktym_taptym%202.mp3"
-          type="audio/mpeg">
-</audio>
-
 <script>
-let currentPage = 0;
-let autoTimer = null;
-let musicStarted = false;
+const pages = [
+  document.getElementById("page1"),
+  document.getElementById("page2"),
+  document.getElementById("page3"),
+  document.getElementById("page4"),
+  document.getElementById("page5")
+];
 
-const music = document.getElementById('weddingMusic');
-const musicBtn = document.getElementById('musicBtn');
+const music = document.getElementById("music");
+
+let currentPage = 0;
+let started = false;
+
+function playMusic() {
+  music.play().catch(() => {});
+}
 
 function showPage(index) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-
-  document.getElementById('page' + index).classList.add('active');
-  currentPage = index;
+  pages.forEach(page => page.classList.remove("active"));
+  pages[index].classList.add("active");
 }
 
-function startMusic() {
-  music.play().then(() => {
-    musicStarted = true;
-    musicBtn.textContent = '♫';
-  }).catch(() => {
-    musicBtn.textContent = '♪';
-  });
-}
+function startInvitation() {
+  if (started) return;
+  started = true;
 
-function openInvitation() {
-  if (musicStarted === false) {
-    startMusic();
-  }
+  playMusic();
 
-  musicBtn.style.display = 'block';
-
-  showPage(1);
-
-  // Ачылган конверттен чакыруу баракчасына өтүү
+  // Конверттин үч көрүнүшү бүткөндөн кийин 4-бетке өтөт.
   setTimeout(() => {
-    showPage(2);
-  }, 2200);
+    currentPage = 1;
+    showPage(currentPage);
 
-  // Чакыруу баракчасынан кийинки беттерге автоматтык өтүү
-  setTimeout(() => {
-    showPage(3);
-    startAutoSlides();
-  }, 5200);
-}
+    // Калган беттер автоматтык өтөт.
+    const durations = [9000, 8000, 9000, 12000];
 
-function startAutoSlides() {
-  clearInterval(autoTimer);
+    function nextPage() {
+      if (currentPage >= pages.length - 1) return;
 
-  autoTimer = setInterval(() => {
-    if (currentPage >= 7) {
-      clearInterval(autoTimer);
-      return;
+      currentPage++;
+      showPage(currentPage);
+
+      if (currentPage < pages.length - 1) {
+        setTimeout(nextPage, durations[currentPage - 1]);
+      }
     }
 
-    showPage(currentPage + 1);
-  }, 6500);
+    setTimeout(nextPage, durations[0]);
+
+  }, 12000);
 }
 
-function toggleMusic() {
-  if (music.paused) {
-    music.play().then(() => {
-      musicStarted = true;
-      musicBtn.textContent = '♫';
-    }).catch(() => {});
-  } else {
-    music.pause();
-    musicBtn.textContent = '♪';
-  }
-}
+// Визуалдык өтүүлөр автоматтык башталат.
+window.addEventListener("load", startInvitation);
 
-function sendRSVP() {
-  const name = document.getElementById('guestName').value.trim();
-  const answer = document.getElementById('attendance').value;
-
-  if (!name) {
-    alert('Атыңызды жазыңыз.');
-    return;
-  }
-
-  const message =
-    'Саламатсыздарбы! Үйлөнүү тоюна чакыруу боюнча жооп: ' +
-    name + '. ' + answer;
-
-  window.open(
-    'https://wa.me/996707008055?text=' +
-    encodeURIComponent(message),
-    '_blank'
-  );
-}
+// Safari музыка үчүн биринчи тийүүнү талап кылышы мүмкүн.
+document.addEventListener("touchstart", playMusic, { once: true });
+document.addEventListener("click", playMusic, { once: true });
 </script>
 
 </body>
