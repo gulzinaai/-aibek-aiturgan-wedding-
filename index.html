@@ -4,732 +4,685 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f1e8dc">
+<meta name="theme-color" content="#073b2e">
 <title>Айбек & Айтурган | Үйлөнүү тою</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --cream:#f3ebdf;
- --gold:#b18b58;
- --brown:#62472f;
- --emerald:#173d35;
- --ink:#33291f;
+:root {
+  --emerald:#073b2e;
+  --deep:#04291f;
+  --green:#14513e;
+  --cream:#f7f0e5;
+  --ivory:#fffaf1;
+  --gold:#c6a15d;
+  --dark:#27372e;
+  --muted:#716b5e;
 }
 
-*{box-sizing:border-box}
-
-html,body{
- margin:0;
- width:100%;
- height:100%;
- overflow:hidden;
- background:var(--cream);
- color:var(--ink);
- font-family:Manrope,sans-serif;
+* {
+  box-sizing:border-box;
 }
 
-#deck{
- width:100%;
- height:100dvh;
- position:relative;
- overflow:hidden;
+html,body {
+  margin:0;
+  min-height:100%;
+  font-family:'Montserrat',sans-serif;
+  background:var(--deep);
+  color:var(--dark);
 }
 
-.slide{
- position:absolute;
- inset:0;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:35px 25px;
- opacity:0;
- visibility:hidden;
- transform:translateY(18px);
- transition:opacity 1s ease,transform 1s ease;
- overflow:hidden;
+body {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
-.slide.active{
- opacity:1;
- visibility:visible;
- transform:translateY(0);
+button,input {
+  font:inherit;
 }
 
-.paper{
- background:radial-gradient(ellipse at center,#fffdf8,#f3eadd 75%,#e8dccb);
+.app {
+  width:100%;
+  max-width:520px;
+  height:100vh;
+  min-height:600px;
+  position:relative;
+  overflow:hidden;
+  background:var(--cream);
+  box-shadow:0 0 50px #0005;
 }
 
-.paper:before{
- content:"";
- position:absolute;
- inset:14px;
- border:1px solid #c8aa7b;
- pointer-events:none;
+.slide {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:17px;
+  padding:35px 26px;
+  text-align:center;
+  overflow-y:auto;
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(25px);
+  transition:opacity .7s ease,transform .7s ease,visibility .7s;
+  background:
+    radial-gradient(circle at top left,#e8dfca 0,transparent 35%),
+    var(--cream);
 }
 
-.inner{
- position:relative;
- z-index:2;
- width:100%;
- max-width:460px;
- text-align:center;
+.slide.active {
+  opacity:1;
+  visibility:visible;
+  transform:translateX(0);
+  z-index:2;
 }
 
-.script{
- font-family:"Great Vibes",cursive;
- font-size:clamp(44px,12vw,68px);
- color:var(--brown);
- line-height:1.2;
+.slide::before {
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px solid #c6a15d80;
+  pointer-events:none;
+  z-index:0;
 }
 
-.kicker{
- font-size:10px;
- letter-spacing:3px;
- color:var(--gold);
- margin-bottom:17px;
+.slide > * {
+  position:relative;
+  z-index:1;
 }
 
-h2{
- font-family:"Cormorant Garamond",serif;
- font-weight:500;
- font-size:clamp(30px,8vw,43px);
- line-height:1.1;
- color:var(--brown);
- margin:0;
+.eyebrow {
+  font-size:11px;
+  letter-spacing:2.5px;
+  line-height:1.8;
+  font-weight:700;
+  color:var(--green);
+  text-transform:uppercase;
 }
 
-.rule{
- width:150px;
- height:1px;
- background:linear-gradient(90deg,transparent,var(--gold),transparent);
- margin:20px auto;
+.script {
+  font-family:'Great Vibes',cursive;
+  font-weight:400;
+  color:var(--emerald);
 }
 
-.copy{
- font-family:"Cormorant Garamond",serif;
- font-size:clamp(20px,5.5vw,25px);
- line-height:1.4;
- color:#4c3c2c;
+h2 {
+  font-family:'Lora',serif;
+  font-size:clamp(24px,6vw,33px);
+  line-height:1.4;
+  color:var(--emerald);
+  font-weight:600;
+  margin:0;
 }
 
-.small{
- font-size:12px;
- line-height:1.8;
- color:#79664f;
+.body-copy {
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;
+  line-height:1.85;
+  font-weight:500;
+  color:#35443a;
+  margin:0;
+  max-width:390px;
 }
 
-.date{
- font-family:"Cormorant Garamond",serif;
- font-size:85px;
- color:var(--gold);
- line-height:1;
+.gold-line {
+  width:75px;
+  height:2px;
+  background:var(--gold);
+  flex-shrink:0;
 }
 
-.dateLabel{
- font-family:"Cormorant Garamond",serif;
- font-size:22px;
- letter-spacing:3px;
+.corner-flower {
+  color:var(--gold);
+  font-size:23px;
 }
 
-.photo{
- width:min(78vw,330px);
- height:min(40vh,350px);
- object-fit:cover;
- border:7px solid #fffaf3;
- box-shadow:0 15px 40px #70532b25;
- border-radius:170px 170px 5px 5px;
- margin:0 auto 22px;
- display:block;
+.btn {
+  border:1px solid var(--gold);
+  border-radius:40px;
+  padding:15px 25px;
+  color:var(--ivory);
+  background:var(--emerald);
+  font-size:12px;
+  letter-spacing:1.2px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 5px 18px #073b2e25;
+  transition:.25s;
 }
 
-.photo.square{
- height:min(34vh,290px);
- border-radius:5px;
+.btn:active {
+  transform:scale(.96);
 }
 
-.btn{
- border:1px solid var(--gold);
- background:linear-gradient(135deg,#f8e8cb,#d7b477);
- color:#49341e;
- border-radius:35px;
- padding:14px 24px;
- font-family:Manrope,sans-serif;
- font-size:11px;
- font-weight:600;
- letter-spacing:2px;
- cursor:pointer;
- margin-top:12px;
+.btn.gold {
+  background:linear-gradient(135deg,#e9d5a8,#c6a15d);
+  color:#243629;
 }
 
-.btn.dark{
- background:var(--emerald);
- color:white;
- border-color:#d3b47b;
+.photo-wrap {
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-shrink:0;
 }
 
-.foot{
- font-size:9px;
- letter-spacing:2px;
- color:#a28a68;
- margin-top:25px;
+.photo {
+  display:block;
+  width:100%;
+  max-height:43vh;
+  object-fit:contain;
+  border:6px solid var(--ivory);
+  outline:1px solid var(--gold);
+  box-shadow:0 12px 30px #193b2b20;
 }
 
-/* ENVELOPE */
-
-#cover{
- background:linear-gradient(145deg,#faf4eb,#e9dece);
+.photo-small {
+  display:block;
+  width:75%;
+  max-height:29vh;
+  object-fit:contain;
+  border:6px solid var(--ivory);
+  outline:1px solid var(--gold);
+  box-shadow:0 12px 30px #193b2b20;
 }
 
-.envelope{
- width:min(90vw,430px);
- height:min(78vh,690px);
- position:relative;
- filter:drop-shadow(0 20px 30px #6b51342b);
+/* FIRST PAGE */
+
+.envelope-slide {
+  justify-content:flex-start;
+  gap:0;
+  padding:30px 22px 25px;
 }
 
-.envBase{
- position:absolute;
- inset:0;
- background:linear-gradient(145deg,#fffaf2,#e9ddcd);
- border:1px solid #d2c0a5;
+.envelope-image-wrap {
+  width:100%;
+  height:57%;
+  min-height:280px;
+  max-height:480px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  flex-shrink:0;
 }
 
-.envImage{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- object-fit:cover;
+.envelope-image {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  transition:transform 1s ease,opacity 1s ease;
 }
 
-.envFlap{
- position:absolute;
- top:0;
- left:0;
- width:100%;
- height:54%;
- background:linear-gradient(145deg,#fffaf1,#e8d8c4);
- clip-path:polygon(0 0,100% 0,50% 100%);
- transform-origin:top;
- transition:transform 1.7s ease;
- z-index:4;
+.envelope-slide.opening .envelope-image {
+  transform:scale(.94);
+  opacity:.5;
 }
 
-.seal{
- position:absolute;
- left:50%;
- top:48%;
- transform:translate(-50%,-50%);
- width:95px;
- height:95px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:radial-gradient(circle,#f7e8cb,#c6a16c);
- border:5px double #fff7e8;
- font-family:"Cormorant Garamond",serif;
- font-size:30px;
- color:#76532e;
- z-index:5;
- transition:opacity .5s;
+.envelope-title {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(43px,11vw,62px);
+  line-height:1.25;
+  color:var(--emerald);
+  margin:12px 0;
 }
 
-.coverText{
- position:absolute;
- bottom:8%;
- width:100%;
- text-align:center;
- z-index:6;
+.envelope-bottom {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  margin-top:10px;
 }
 
-.opened .envFlap{
- transform:rotateX(180deg);
+/* DETAILS */
+
+.details-card {
+  width:100%;
+  background:var(--emerald);
+  color:var(--ivory);
+  padding:23px 18px;
+  border:1px solid var(--gold);
+  box-shadow:0 12px 30px #073b2e25;
 }
 
-.opened .seal{
- opacity:0;
+.details-card h2 {
+  color:#f6e4bd;
+  font-size:24px;
 }
 
-#cover.hideCover{
- opacity:0;
- visibility:hidden;
- transition:opacity 1s ease;
+.detail-row {
+  padding:12px 0;
+  border-bottom:1px solid #c6a15d55;
+  font-size:13px;
+  line-height:1.8;
 }
 
-#musicHint{
- position:fixed;
- top:15px;
- right:15px;
- z-index:20;
- background:#173d35d9;
- color:white;
- padding:8px 14px;
- border-radius:25px;
- font-size:10px;
- opacity:0;
- transition:opacity .5s;
+.detail-row:last-child {
+  border-bottom:0;
 }
 
-#musicHint.show{opacity:1}
-
-.rsvpInput{
- width:100%;
- padding:14px;
- border:1px solid #d4bd9c;
- background:#fffaf3;
- margin:8px 0;
- font-family:Manrope;
- font-size:14px;
- border-radius:5px;
+.detail-label {
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#e2c68f;
+  margin-bottom:4px;
+  font-weight:700;
 }
 
-.choice{
- display:flex;
- justify-content:center;
- gap:12px;
- flex-wrap:wrap;
- margin:15px 0;
+.map-link {
+  display:inline-block;
+  color:var(--emerald);
+  background:#e8d4a9;
+  text-decoration:none;
+  border-radius:30px;
+  padding:13px 22px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1px;
 }
 
-.choice label{
- font-size:12px;
- padding:10px 14px;
- border:1px solid #d4bd9c;
- background:#fffaf3;
+/* RSVP */
+
+.rsvp-box {
+  width:100%;
+  max-width:360px;
+  background:var(--ivory);
+  border:1px solid var(--gold);
+  padding:23px 20px;
+  box-shadow:0 12px 35px #073b2e16;
 }
 
-@media(max-height:650px){
- .slide{padding:20px}
- .photo{height:30vh}
- .copy{font-size:19px;margin:10px 0}
- .rule{margin:12px auto}
+.rsvp-box label {
+  display:block;
+  text-align:left;
+  font-size:12px;
+  font-weight:700;
+  margin:15px 0 7px;
+  color:var(--emerald);
 }
 
-@media(prefers-reduced-motion:reduce){
- .slide,.envFlap{transition:none}
+.rsvp-box input {
+  width:100%;
+  border:1px solid #c9bea9;
+  border-radius:8px;
+  padding:13px;
+  background:white;
+  color:#26382d;
+  font-size:14px;
+}
+
+.choice {
+  display:flex;
+  gap:10px;
+  margin:10px 0 20px;
+}
+
+.choice button {
+  flex:1;
+  padding:12px 5px;
+  border:1px solid var(--gold);
+  background:white;
+  color:var(--emerald);
+  border-radius:8px;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.choice button.selected {
+  background:var(--emerald);
+  color:white;
+}
+
+.footer-note {
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+@media(max-height:720px) {
+  .slide {
+    padding-top:23px;
+    padding-bottom:23px;
+    gap:12px;
+  }
+
+  .envelope-image-wrap {
+    height:52%;
+  }
+
+  .photo {
+    max-height:36vh;
+  }
+
+  .photo-small {
+    max-height:24vh;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<audio id="song" loop preload="auto">
-<source src="kyszajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
+<audio id="weddingMusic" loop preload="auto">
+  <source src="kyszajjkal_kabylova_-_baktym_taptym%202.mp3" type="audio/mpeg">
 </audio>
 
-<div id="musicHint">♫ Музыка ойнотулууда</div>
+<main class="app">
 
-<main id="deck">
+<!-- 1. ENVELOPE -->
+<section class="slide envelope-slide active" id="slide0">
 
-<!-- 1. КОНВЕРТ -->
+  <div class="envelope-image-wrap">
+    <img
+      class="envelope-image"
+      src="IMG_9930.jpeg"
+      alt="Гүлдөр менен кооздолгон үйлөнүү чакыруусу">
+  </div>
 
-<section class="slide active" id="cover">
+  <div class="envelope-bottom">
+    <div class="eyebrow">Сиздерге өзгөчө чакыруу</div>
 
-<div class="envelope" id="envelope">
+    <div class="envelope-title">
+      Айбек & Айтурган
+    </div>
 
-<div class="envBase"></div>
+    <button class="btn gold" id="openInvitation">
+      ЧАКЫРУУНУ АЧУУ
+    </button>
+  </div>
 
-<img class="envImage"
-src="IMG_9930.jpeg"
-alt="Чакыруу конверти">
-
-<div class="envFlap"></div>
-
-<div class="seal">A ♡ A</div>
-
-<div class="coverText">
-
-<div class="kicker">СИЗГЕ ӨЗГӨЧӨ ЧАКЫРУУ</div>
-
-<div class="script">Айбек & Айтурган</div>
-
-<button class="btn" id="openBtn">
-ЧАКЫРУУНУ АЧУУ
-</button>
-
-</div>
-</div>
 </section>
 
+<!-- 2. MAIN INVITATION -->
+<section class="slide" id="slide1">
 
-<!-- 2. НЕГИЗГИ ЧАКЫРУУ -->
+  <div class="eyebrow">Үйлөнүү тоюна чакыруу</div>
 
-<section class="slide paper">
+  <div class="corner-flower">✧ ❀ ✧</div>
 
-<div class="inner">
+  <h2 class="script" style="font-size:54px">
+    Айбек & Айтурган
+  </h2>
 
-<div class="kicker">ҮЙЛӨНҮҮ ТОЮНА ЧАКЫРУУ</div>
+  <div class="gold-line"></div>
 
-<div class="script">Айбек & Айтурган</div>
+  <p class="body-copy">
+    Урматтуу жакындарыбыз!
+    <br><br>
+    Эки жүрөк биригип, бир өмүр жолуна кадам таштаган өзгөчө күнүбүздө сиздерди кубанычыбызга ортоктош болууга чакырабыз!
+    <br><br>
+    Ак батаңыздар менен төрүбүздөн орун алыңыздар!
+  </p>
 
-<div class="rule"></div>
+  <div class="corner-flower">❧</div>
 
-<p class="copy">
-Урматтуу жакындарыбыз!
-</p>
-
-<p class="copy">
-Эки жүрөк биригип, бир өмүр жолуна
-кадам таштаган өзгөчө күнүбүздө
-сиздерди кубанычыбызга ортоктош
-болууга чакырабыз!
-</p>
-
-<div class="rule"></div>
-
-<div class="small">
-Ак батаңыздар менен төрүбүздөн
-орун алыңыздар!
-</div>
-
-<div class="foot">СҮЙҮҮ МЕНЕН ЧАКЫРАБЫЗ</div>
-
-</div>
 </section>
 
+<!-- 3. COUPLE PHOTO -->
+<section class="slide" id="slide2">
 
-<!-- 3. ЖУБАЙЛАР -->
+  <div class="eyebrow">Биздин сүйүү баяныбыз</div>
 
-<section class="slide paper">
+  <div class="photo-wrap">
+    <img class="photo" src="IMG_9937.jpeg" alt="Айбек жана Айтурган">
+  </div>
 
-<div class="inner">
+  <h2 class="script" style="font-size:48px">
+    Эки жүрөк — бир тагдыр
+  </h2>
 
-<img class="photo"
-src="IMG_9937.jpeg"
-alt="Жаш жубайлар">
+  <p class="body-copy">
+    Бирге башталган жаңы өмүрдүн алгачкы кадамында биз менен болуңуздар!
+  </p>
 
-<div class="kicker">БИР ӨМҮРГӨ БИРГЕ</div>
-
-<h2>Эки жүрөк — бир тагдыр</h2>
-
-<div class="rule"></div>
-
-<p class="copy">
-Бирге башталган жаңы өмүрдүн
-алгачкы кадамында биз менен болуңуздар!
-</p>
-
-<div class="foot">АЙБЕК & АЙТУРГАН</div>
-
-</div>
 </section>
 
+<!-- 4. BOUQUET PHOTO -->
+<section class="slide" id="slide3">
 
-<!-- 4. ГҮЛДЕСТЕ -->
+  <div class="eyebrow">Бактылуу күндүн кубанычы</div>
 
-<section class="slide paper">
+  <div class="photo-wrap">
+    <img class="photo" src="IMG_9938.jpeg" alt="Гүлдесте">
+  </div>
 
-<div class="inner">
+  <h2>Сиздерди күтөбүз!</h2>
 
-<img class="photo square"
-src="IMG_9938.jpeg"
-alt="Гүлдесте">
+  <p class="body-copy">
+    Бул бактылуу күнү биз менен болуп, кубанычыбызды тең бөлүшүңүздөр.
+    Сиздердин жылуу тилегиңиздер — биз үчүн баалуу белек.
+  </p>
 
-<div class="kicker">БАКТЫБЫЗДЫН БАШАТЫ</div>
-
-<h2>Жаңы жашоого кадам</h2>
-
-<div class="rule"></div>
-
-<p class="copy">
-Бул бактылуу күнү биз менен болуп,
-кубанычыбызды тең бөлүшүңүздөр!
-</p>
-
-<div class="small">
-Сиздердин жылуу тилегиңиздер —
-биз үчүн баалуу белек.
-</div>
-
-</div>
 </section>
 
+<!-- 5. DATE AND PLACE -->
+<section class="slide" id="slide4">
 
-<!-- 5. ТОЙ КҮНҮ -->
+  <div class="eyebrow">Тойдун салтанаттуу күнү</div>
 
-<section class="slide paper">
+  <h2 class="script" style="font-size:46px">
+    Күнүбүздү белгилеп коюңуз
+  </h2>
 
-<div class="inner">
+  <div class="photo-wrap">
+    <img class="photo-small" src="envelope-reference.jpeg" alt="Той шакектери">
+  </div>
 
-<div class="kicker">ТОЙ КҮНҮ</div>
+  <div class="details-card">
 
-<div class="dateLabel">ЖУМА</div>
+    <h2>25 ДЕКАБРЬ 2026</h2>
 
-<div class="date">25</div>
+    <div class="gold-line" style="margin:13px auto"></div>
 
-<div class="dateLabel">ДЕКАБРЬ · 2026</div>
+    <div class="detail-row">
+      <span class="detail-label">УБАКТЫСЫ</span>
+      18:00
+    </div>
 
-<div class="rule"></div>
+    <div class="detail-row">
+      <span class="detail-label">ӨТҮҮЧҮ ЖЕРИ</span>
+      Кафе «Жетиген»
+    </div>
 
-<p class="copy">
-Үйлөнүү тою — <b>18:00</b>
-</p>
+    <div class="detail-row">
+      <span class="detail-label">ДАРЕГИ</span>
+      Шекафтар айылы
+    </div>
 
-<p class="copy">
-Кафе «Жетиген»
-</p>
+  </div>
 
-<div class="small">
-Шекафтар айылы
-</div>
-
-<img
-src="envelope-reference.jpeg"
-alt="Үйлөнүү шакектери"
-style="width:min(65vw,240px);margin:25px auto 0;display:block;border:5px solid white;box-shadow:0 8px 25px #76532e20">
-
-</div>
 </section>
 
+<!-- 6. GUEST MESSAGE -->
+<section class="slide" id="slide5">
 
-<!-- 6. КОНУКТАРГА -->
+  <div class="eyebrow">Сиздер үчүн өзгөчө күн</div>
 
-<section class="slide paper">
+  <div class="corner-flower">✧ ❀ ✧</div>
 
-<div class="inner">
+  <h2 class="script" style="font-size:55px">
+    Сиздерди күтөбүз!
+  </h2>
 
-<div class="kicker">БИЗ СИЗДЕРДИ КҮТӨБҮЗ</div>
+  <div class="gold-line"></div>
 
-<h2>Келишиңиздерге кубанычтабыз!</h2>
+  <p class="body-copy">
+    Урматтуу коноктор!
+    <br><br>
+    Биздин кубанычыбызды бөлүшүп, ак батаңызды берип, ушул өзгөчө күнүбүздүн күбөсү болуңуздар!
+  </p>
 
-<div class="rule"></div>
+  <a class="map-link"
+     href="https://www.google.com/maps/search/?api=1&query=Кафе+Жетиген+Шекафтар+айылы"
+     target="_blank"
+     rel="noopener">
+    КАРТАДАН КӨРҮҮ
+  </a>
 
-<p class="copy">
-25-декабрь, 2026-жыл<br>
-Саат 18:00
-</p>
+  <button class="btn" id="goRsvp">
+    ЖООБУҢУЗДУ БИЛДИРИҢИЗ
+  </button>
 
-<p class="copy">
-Кафе «Жетиген»
-</p>
-
-<div class="small">Шекафтар айылы</div>
-
-<button class="btn dark" id="mapBtn">
-КАРТАДАН КӨРҮҮ
-</button>
-
-<div class="rule"></div>
-
-<p class="copy">
-Ак батаңызды берип,
-кубанычыбызды тең бөлүшүңүздөр!
-</p>
-
-<button class="btn" id="goRsvp">
-ЖООП БЕРҮҮ
-</button>
-
-</div>
 </section>
-
 
 <!-- 7. RSVP -->
+<section class="slide" id="slide6">
 
-<section class="slide paper">
+  <div class="eyebrow">Катышууңузду тастыктаңыз</div>
 
-<div class="inner">
+  <h2 class="script" style="font-size:53px">
+    Күтөбүз!
+  </h2>
 
-<div class="script">Сизди күтөбүз!</div>
+  <p class="body-copy">
+    Тойго катышарыңызды алдын ала билдирип коюуңузду өтүнөбүз.
+  </p>
 
-<div class="rule"></div>
+  <div class="rsvp-box">
 
-<p class="copy">
-Тойго катышарыңызды алдын ала
-билдирип коюуңузду өтүнөбүз.
-</p>
+    <label for="guestName">Атыңыз</label>
 
-<form id="rsvpForm">
+    <input
+      id="guestName"
+      type="text"
+      placeholder="Атыңызды жазыңыз">
 
-<input
-class="rsvpInput"
-id="guestName"
-placeholder="Атыңызды жазыңыз"
-required>
+    <label>Тойго катышасызбы?</label>
 
-<div class="choice">
+    <div class="choice">
 
-<label>
-<input type="radio"
-name="attendance"
-value="Келем"
-checked>
-Келем
-</label>
+      <button type="button" id="yesBtn" class="selected">
+        Ооба, келем
+      </button>
 
-<label>
-<input type="radio"
-name="attendance"
-value="Келе албайм">
-Келе албайм
-</label>
+      <button type="button" id="noBtn">
+        Келе албайм
+      </button>
 
-</div>
+    </div>
 
-<button class="btn dark" type="submit">
-WHATSAPP АРКЫЛУУ ЖӨНӨТҮҮ
-</button>
+    <button class="btn gold" id="sendRsvp" style="width:100%">
+      WHATSAPP'КА ЖӨНӨТҮҮ
+    </button>
 
-</form>
+  </div>
 
-<div class="rule"></div>
+  <div class="footer-note">
+    АЙБЕК & АЙТУРГАН · 25.12.2026
+  </div>
 
-<div class="small">
-Сүйүү менен, Айбек & Айтурган.
-</div>
-
-<div class="foot">
-СИЗДЕРДИ ЧЫДАМСЫЗДЫК МЕНЕН КҮТӨБҮЗ
-</div>
-
-</div>
 </section>
 
 </main>
 
-
 <script>
+document.addEventListener('DOMContentLoaded', function () {
 
-const slides = Array.from(
-document.querySelectorAll('.slide')
-);
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const openButton = document.getElementById('openInvitation');
+  const envelopeSlide = document.getElementById('slide0');
+  const music = document.getElementById('weddingMusic');
 
-const song = document.getElementById('song');
+  let currentSlide = 0;
+  let timer = null;
+  let attending = true;
+  let started = false;
 
-const hint = document.getElementById('musicHint');
+  function showSlide(index) {
+    slides.forEach(function(slide, i) {
+      slide.classList.toggle('active', i === index);
+    });
 
-let current = 0;
-let timer = null;
-let opened = false;
+    currentSlide = index;
+  }
 
-const durations = [
-0,
-10000,
-9000,
-9000,
-10000,
-10000,
-0
-];
+  function nextSlide() {
+    if (currentSlide >= 1 && currentSlide < 5) {
+      showSlide(currentSlide + 1);
 
-function showSlide(index){
+      if (currentSlide < 5) {
+        timer = setTimeout(nextSlide, 6500);
+      }
+    }
+  }
 
-if(index < 0 || index >= slides.length) return;
+  openButton.addEventListener('click', function () {
 
-if(timer){
-clearTimeout(timer);
-timer = null;
-}
+    if (started) return;
 
-slides.forEach((slide,i)=>{
-slide.classList.toggle('active',i===index);
-});
+    started = true;
 
-current = index;
+    envelopeSlide.classList.add('opening');
 
-if(index > 0 && index < slides.length - 1){
+    music.volume = 0.65;
 
-timer = setTimeout(()=>{
-showSlide(current + 1);
-},durations[index]);
+    music.play().catch(function(error) {
+      console.log('Музыка:', error);
+    });
 
-}
+    setTimeout(function() {
+      showSlide(1);
+      timer = setTimeout(nextSlide, 6500);
+    }, 900);
 
-}
+  });
 
+  document.getElementById('goRsvp').addEventListener('click', function () {
+    clearTimeout(timer);
+    showSlide(6);
+  });
 
-// КОНВЕРТТИ АЧУУ
+  document.getElementById('yesBtn').addEventListener('click', function () {
+    attending = true;
+    this.classList.add('selected');
+    document.getElementById('noBtn').classList.remove('selected');
+  });
 
-document.getElementById('openBtn')
-.addEventListener('click',async()=>{
+  document.getElementById('noBtn').addEventListener('click', function () {
+    attending = false;
+    this.classList.add('selected');
+    document.getElementById('yesBtn').classList.remove('selected');
+  });
 
-if(opened) return;
+  document.getElementById('sendRsvp').addEventListener('click', function () {
 
-opened = true;
+    const name = document.getElementById('guestName').value.trim();
 
-document.getElementById('envelope')
-.classList.add('opened');
+    if (!name) {
+      alert('Сураныч, атыңызды жазыңыз.');
+      document.getElementById('guestName').focus();
+      return;
+    }
 
-song.volume = 0.65;
+    const answer = attending
+      ? 'Ооба, тойго катышам.'
+      : 'Тилекке каршы, катыша албайм.';
 
-try{
-await song.play();
-hint.classList.add('show');
-}catch(error){
-console.log('Музыканы ойнотуу мүмкүн болгон жок');
-}
+    const message =
+      'Саламатсыздарбы! Менин атым ' + name +
+      '. Айбек жана Айтургандын 25.12.2026 күнкү үйлөнүү тоюна байланыштуу жооп: ' +
+      answer;
 
-setTimeout(()=>{
+    const whatsappUrl =
+      'https://wa.me/996707008055?text=' + encodeURIComponent(message);
 
-document.getElementById('cover')
-.classList.add('hideCover');
+    window.location.href = whatsappUrl;
 
-showSlide(1);
-
-},1800);
-
-});
-
-
-// RSVP БЕТИНЕ ӨТҮҮ
-
-document.getElementById('goRsvp')
-.addEventListener('click',()=>{
-
-showSlide(6);
-
-});
-
-
-// GOOGLE MAPS
-
-document.getElementById('mapBtn')
-.addEventListener('click',()=>{
-
-const address =
-'Кафе Жетиген, Шекафтар айылы, Кыргызстан';
-
-window.open(
-'https://www.google.com/maps/search/?api=1&query='+
-encodeURIComponent(address),
-'_blank'
-);
+  });
 
 });
-
-
-// WHATSAPP ЖООП
-
-document.getElementById('rsvpForm')
-.addEventListener('submit',(e)=>{
-
-e.preventDefault();
-
-const name =
-document.getElementById('guestName').value.trim();
-
-const attendance =
-document.querySelector(
-'input[name="attendance"]:checked'
-).value;
-
-const message =
-`Саламатсыздарбы! Мен ${name}. `+
-`Айбек менен Айтургандын 25.12.2026-жылдагы `+
-`үйлөнүү тоюна катышуу боюнча жооп: ${attendance}.`;
-
-const phone = '996707008055';
-
-const url =
-'https://wa.me/'+phone+
-'?text='+encodeURIComponent(message);
-
-window.open(url,'_blank');
-
-});
-
 </script>
 
 </body>
